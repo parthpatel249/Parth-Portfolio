@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>પાર્થ અને આચલ શુભ વિવાહ</title>
-<meta name="claude:search" content="An animated Gujarati and English wedding invitation for Parth and Aachal, 24 and 25 February 2027. Embossed green doors open on a tap, beaded curtains part and the names fade in; then a scratch-to-reveal heart with confetti, a slider, a rolling countdown, a timeline of both days, venue and an original Bollywood-style instrumental. Sage green, blush and lotus art.">
+<meta name="claude:search" content="An animated Gujarati and English wedding invitation for Parth and Aachal, 24 and 25 February 2027. Embossed green doors open on a tap, beaded curtains part and the names fade in; then a scratch-to-reveal heart with confetti, a slider, a rolling countdown, a timeline of both days, venue and Kabira through Spotify's player. Sage green, blush and lotus art.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="૨૪ અને ૨૫ ફેબ્રુઆરી ૨૦૨૭. આપને સહકુટુંબ પધારવા ભાવભર્યું આમંત્રણ છે.">
 <meta property="og:title" content="ચિ. પાર્થ અને ચિ. આચલ: શુભ વિવાહ">
@@ -173,6 +173,7 @@ h2{font:500 37px/1.25 'Dancing Script',cursive;color:var(--ink)}
 #lang{left:max(14px,calc(50vw - 226px))}#share{right:max(14px,calc(50vw - 226px))}
 #snd{top:14px;bottom:auto;right:max(14px,calc(50vw - 226px));width:44px;padding:0;justify-content:center;border-radius:12px}
 #snd .off{display:none}#snd[aria-pressed=false] .off{display:block}#snd[aria-pressed=false] .onn{display:none}
+#snd.call{background:var(--deep);color:#f8f1dc;animation:beat 1.2s ease-in-out infinite}
 .shut .pill{opacity:0;visibility:hidden}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
 </style>
@@ -209,7 +210,6 @@ h2{font:500 37px/1.25 'Dancing Script',cursive;color:var(--ink)}
 <button class="pill" id="lang"><span lang="gu">English</span><span lang="en">ગુજરાતી</span></button>
 <a class="pill" id="share" href="https://wa.me/?text=%E0%A5%A5%20%E0%AA%B6%E0%AB%8D%E0%AA%B0%E0%AB%80%20%E0%AA%97%E0%AA%A3%E0%AB%87%E0%AA%B6%E0%AA%BE%E0%AA%AF%20%E0%AA%A8%E0%AA%AE%E0%AA%83%20%E0%A5%A5%0A%2A%E0%AA%9A%E0%AA%BF.%20%E0%AA%AA%E0%AA%BE%E0%AA%B0%E0%AB%8D%E0%AA%A5%2A%20%E0%AA%A8%E0%AA%BE%E0%AA%82%20%E0%AA%B6%E0%AB%81%E0%AA%AD%E0%AA%B2%E0%AA%97%E0%AB%8D%E0%AA%A8%20%2A%E0%AA%9A%E0%AA%BF.%20%E0%AA%86%E0%AA%9A%E0%AA%B2%2A%0A%0A%E0%AA%AE%E0%AA%BE%E0%AA%82%E0%AA%97%E0%AA%B2%E0%AA%BF%E0%AA%95%20%E0%AA%AA%E0%AB%8D%E0%AA%B0%E0%AA%B8%E0%AA%82%E0%AA%97%E0%AB%8B%3A%20%E0%AA%AC%E0%AB%81%E0%AA%A7%E0%AA%B5%E0%AA%BE%E0%AA%B0%2C%20%E0%AA%A4%E0%AA%BE.%20%E0%AB%A8%E0%AB%AA-%E0%AB%A8-%E0%AB%A8%E0%AB%A6%E0%AB%A8%E0%AB%AD%0A%E0%AA%B6%E0%AB%81%E0%AA%AD%20%E0%AA%B2%E0%AA%97%E0%AB%8D%E0%AA%A8%3A%20%E0%AA%97%E0%AB%81%E0%AA%B0%E0%AB%81%E0%AA%B5%E0%AA%BE%E0%AA%B0%2C%20%E0%AA%A4%E0%AA%BE.%20%E0%AB%A8%E0%AB%AB-%E0%AB%A8-%E0%AB%A8%E0%AB%A6%E0%AB%A8%E0%AB%AD%0A%E0%AA%B6%E0%AB%81%E0%AA%AD%E0%AA%B8%E0%AB%8D%E0%AA%A5%E0%AA%B3%3A%20%E0%AA%AE%E0%AB%81.%20%E0%AA%B2%E0%AA%95%E0%AB%8D%E0%AA%B7%E0%AB%8D%E0%AA%AE%E0%AB%80%E0%AA%AA%E0%AB%81%E0%AA%B0%E0%AA%BE%2C%20%E0%AA%AA%E0%AB%8B.%20%E0%AA%93%E0%AA%A2%E0%AA%BE%2C%20%E0%AA%A4%E0%AA%BE.%20%E0%AA%B8%E0%AA%BE%E0%AA%A0%E0%AA%82%E0%AA%AC%E0%AA%BE%2C%20%E0%AA%9C%E0%AA%BF.%20%E0%AA%85%E0%AA%B0%E0%AA%B5%E0%AA%B2%E0%AB%8D%E0%AA%B2%E0%AB%80%0A%0A%E0%AA%86%E0%AA%AA%E0%AA%A8%E0%AB%87%20%E0%AA%B8%E0%AA%B9%E0%AA%95%E0%AB%81%E0%AA%9F%E0%AB%81%E0%AA%82%E0%AA%AC%20%E0%AA%AA%E0%AA%A7%E0%AA%BE%E0%AA%B0%E0%AA%B5%E0%AA%BE%20%E0%AA%AD%E0%AA%BE%E0%AA%B5%E0%AA%AD%E0%AA%B0%E0%AB%8D%E0%AA%AF%E0%AB%81%E0%AA%82%20%E0%AA%86%E0%AA%AE%E0%AA%82%E0%AA%A4%E0%AB%8D%E0%AA%B0%E0%AA%A3%20%E0%AA%9B%E0%AB%87.%0A%0A%E0%AA%95%E0%AA%82%E0%AA%95%E0%AB%8B%E0%AA%A4%E0%AB%8D%E0%AA%B0%E0%AB%80%20%E0%AA%96%E0%AB%8B%E0%AA%B2%E0%AB%8B%3A%20https%3A//parth-aachal-wedding.vercel.app" target="_blank" rel="noopener"><span lang="gu">શેર કરો</span><span lang="en">Share</span></a>
 <canvas id="fx" aria-hidden="true"></canvas>
-<audio id="aud" loop preload="auto" src="music.m4a"></audio>
 <img id="ctex" src="curtain.webp" alt="" hidden>
 <script>
 {
@@ -255,11 +255,20 @@ $('gate').onclick=()=>{if(started)return;started=true;scrollTo(0,0);play();
 addEventListener('scroll',()=>root.classList.toggle('moved',scrollY>60),{passive:true});
 $('cue').onclick=()=>scrollTo({top:$('hero').offsetHeight,behavior:calm?'auto':'smooth'});
 
-/* ---- music ---- */
-const au=$('aud');au.volume=.55;
-function play(){const p=au.play();if(p)p.then(()=>$('snd').setAttribute('aria-pressed','true')).catch(()=>$('snd').setAttribute('aria-pressed','false'))}
-$('snd').onclick=()=>{if(au.paused)play();else{au.pause();$('snd').setAttribute('aria-pressed','false')}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(started&&$('snd').getAttribute('aria-pressed')==='true')play()});
+/* ---- music: Kabira, played by Spotify's own player ---- */
+let sp=null,want=false,on=false,asked=0;
+const show=()=>{$('snd').setAttribute('aria-pressed',on);$('snd').classList.toggle('call',started&&want&&!on)};
+function play(){want=true;asked=Date.now();if(sp)sp.play();setTimeout(show,2500)}
+function hush(){want=false;if(sp)sp.pause();on=false;show()}
+$('snd').onclick=()=>{if(on)return hush();const again=want&&Date.now()-asked>2500;play();
+  /* some phones only allow a tap on the player itself: take the guest there */
+  if(again||!sp)setTimeout(()=>{if(!on)document.querySelector('.song').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})},1500)};
+document.addEventListener('visibilitychange',()=>{if(!sp||!want)return;document.hidden?sp.pause():sp.resume()});
+window.onSpotifyIframeApiReady=A=>A.createController($('sp'),{uri:'spotify:track:2pfL1tens36mMJh5zk63St',width:'100%',height:152,theme:'0'},c=>{
+  c.addListener('ready',()=>{sp=c;if(want)c.play()});let ended=0;
+  c.addListener('playback_update',e=>{const d=e.data;
+    if(d.duration&&d.position>=d.duration-350&&want&&Date.now()-ended>4000){ended=Date.now();setTimeout(()=>{if(want)c.restart?c.restart():c.play()},900)}
+    on=!d.isPaused;if(on)want=true;else if(!document.hidden&&d.position>0&&Date.now()-ended>4000&&Date.now()-asked>2500)want=false;show()})});
 
 /* ---- things fade up as you scroll ---- */
 root.classList.add('js');
@@ -304,10 +313,6 @@ tick();setInterval(tick,1000);
 /* ---- language ---- */
 $('lang').onclick=()=>{const g=root.lang!=='gu';root.lang=g?'gu':'en';root.classList.toggle('gu',g);root.classList.toggle('en',!g);tick();mark()};
 }
-</script>
-<script>
-/* Spotify's own player: our background tune pauses while it plays */
-window.onSpotifyIframeApiReady=A=>{A.createController(document.getElementById('sp'),{uri:'spotify:track:2pfL1tens36mMJh5zk63St',width:'100%',height:152,theme:'0'},c=>c.addListener('playback_update',e=>{const a=document.getElementById('aud');if(!e.data.isPaused&&!a.paused){a.pause();document.getElementById('snd').setAttribute('aria-pressed','false')}}))};
 </script>
 <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
