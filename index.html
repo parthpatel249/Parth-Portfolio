@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>પાર્થ અને આચલ શુભ વિવાહ</title>
-<meta name="claude:search" content="An animated Gujarati and English wedding invitation for Parth and Aachal, 24 and 25 February 2027. Embossed green doors open on a tap, beaded curtains part and the names fade in; then a scratch-to-reveal heart with confetti, a slider, a rolling countdown, a timeline of both days, venue and Kabira through Spotify's player. Sage green, blush and lotus art.">
+<meta name="claude:search" content="An animated Gujarati and English wedding invitation for Parth and Aachal, 24 and 25 February 2027. Embossed green doors open on a tap, beaded curtains part and the names fade in; then a scratch-to-reveal heart with confetti, a slider, a rolling countdown, a timeline of both days, venue and Kabira through YouTube's player. Sage green, blush and lotus art.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="૨૪ અને ૨૫ ફેબ્રુઆરી ૨૦૨૭. આપને સહકુટુંબ પધારવા ભાવભર્યું આમંત્રણ છે.">
 <meta property="og:title" content="ચિ. પાર્થ અને ચિ. આચલ: શુભ વિવાહ">
@@ -30,11 +30,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 
 <!-- ===== દરવાજા, પડદા અને નામ ===== -->
 <style>
-.hero{position:relative;container-type:inline-size;height:100vh;height:100svh;min-height:700px;overflow:hidden;background:#f0d9c3}
+.hero{position:relative;container-type:inline-size;height:max(100svh,950px);overflow:hidden;background:#f0d9c3}
 .hero>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .flame{position:absolute;width:26%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffe39c99,#ffe39c00 66%);transform:translate(-50%,50%);animation:flick 2.1s ease-in-out infinite alternate}
 @keyframes flick{0%{opacity:.35;scale:.9}40%{opacity:.9;scale:1.04}70%{opacity:.55;scale:.96}100%{opacity:1;scale:1.1}}
-.names{position:absolute;inset:0 15% auto;top:clamp(118px,17.5%,170px);display:grid;justify-items:center;gap:3px;font-size:17px;line-height:1.35}
+.stack{position:absolute;inset:0 0 auto;top:clamp(104px,15svh,150px);display:grid;justify-items:center}
+.tv{position:relative;z-index:5;margin-top:14px;width:248px;height:212px;padding:6px;border-radius:14px;background:linear-gradient(135deg,#f6dc9a,#b98232 45%,#f3d48d 60%,#8f5a17);box-shadow:0 10px 24px #3a1c0a66;opacity:0;visibility:hidden;transition:opacity .5s}
+.go .tv{opacity:1;visibility:visible}
+.tv iframe,.tv>div{display:block;width:236px;height:200px;border:0;border-radius:9px;background:#1b120c}
+.names{width:70%;display:grid;justify-items:center;gap:3px;font-size:17px;line-height:1.35}
 .names .hrt{width:18px;color:var(--ink)}.names .lead{font-size:23px;font-weight:600}
 .names h1{font:400 58px/1 'Great Vibes',cursive;margin-top:6px;white-space:nowrap}
 .gu .names h1{font:400 57px/1.02 Farsan,'Noto Serif Gujarati',serif;-webkit-text-stroke:1px currentColor}
@@ -43,6 +47,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .lit .names>*{opacity:1;transform:none}
 .cue{position:fixed;left:50%;bottom:max(15px,env(safe-area-inset-bottom));z-index:6;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:3px 13px;border-radius:99px;background:var(--deep);color:#f8f1dc;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 5px 16px #1f3a2566;opacity:0;visibility:hidden;transform:translateX(-50%);transition:opacity .8s 3.2s,visibility 0s 3.2s;animation:bob 1.5s ease-in-out infinite}
 .lit .cue{opacity:1;visibility:visible}.lit.moved .cue{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+@media(max-height:799px){.cue{left:auto;right:12px;width:44px;height:44px;padding:0;justify-content:center;font-size:0;gap:0;animation-name:bob2}.lit .cue{transform:none}}
+@keyframes bob2{50%{transform:translateY(-7px)}}
 .cue svg{width:15px;height:21px;fill:none;stroke:#f3d48d;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
 .cue path{animation:drip 1.5s infinite}.cue path:nth-child(2){animation-delay:.2s}.cue path:nth-child(3){animation-delay:.4s}
 @keyframes drip{0%,100%{opacity:.2}45%{opacity:1}}@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-7px)}}
@@ -50,7 +56,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 #cur{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .swag{position:absolute;left:-2%;top:0;width:104%;transform:translateY(-105%);transition:transform 1.5s cubic-bezier(.2,.9,.3,1.04);pointer-events:none}
 .tied .swag{transform:none}
-.gate{position:absolute;inset:0;z-index:4;overflow:hidden;width:100%;display:block;transition:transform 2.6s cubic-bezier(.5,.05,.4,1);transform-origin:50% 50%}
+.gate{position:absolute;inset:0 0 auto;height:100vh;height:100svh;z-index:4;overflow:hidden;width:100%;display:block;transition:transform 2.6s cubic-bezier(.5,.05,.4,1);transform-origin:50% 50%}
 .leafdoor{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:transform 2.6s cubic-bezier(.55,.04,.35,1);box-shadow:0 0 34px #1d140acc}
 .leafdoor>img{position:absolute;top:0;width:200%;height:100%;object-fit:cover}
 .leafdoor::after{content:"";position:absolute;top:0;bottom:0;width:7px;background:linear-gradient(90deg,#6d4818,#f3d48d 45%,#b07d34 75%,#5c3b12)}
@@ -67,6 +73,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 <section class="hero" id="hero">
   <img class="bg" src="scene.webp" alt="પિત્તળની ઉરલીમાં કમળ અને દીવા">
   <i class="flame" style="left:29.4%;bottom:9.1cqw"></i><i class="flame" style="left:70.6%;bottom:9.1cqw;animation-delay:-1s"></i>
+  <div class="stack">
   <div class="names">
     <svg class="hrt" viewBox="70 0 20 14" style="--i:0" aria-hidden="true"><path d="M80 13C74 8 71 6 71 3.6C71 .4 77 0 80 4C83 0 89 .4 89 3.6C89 6 86 8 80 13Z" fill="currentColor"/></svg>
     <p class="lead" style="--i:1"><span lang="gu">શુભ વિવાહ</span><span lang="en">We’re getting married</span></p>
@@ -76,6 +83,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
     <p class="amp" style="--i:5">&amp;</p>
     <h1 style="--i:6"><span lang="gu">ચિ. આચલ</span><span lang="en">Aachal</span></h1>
     <p style="--i:7"><span lang="gu">સુપુત્રી: શ્રી નિલેશભાઈ પટેલ<br>તથા અ.સૌ. આશાબેન<br>પીપોદરા</span><span lang="en">Daughter of Nileshbhai Patel<br>and Ashaben Patel<br>Pipodara</span></p>
+  </div>
+  <div class="tv" id="tv"><div id="yt"></div></div>
   </div>
   <button class="cue" id="cue" aria-label="નીચે સ્ક્રોલ કરો / Scroll down"><span lang="gu">નીચે સ્ક્રોલ કરો</span><span lang="en">Scroll down</span><svg viewBox="0 0 30 34" aria-hidden="true"><path d="M5 4L15 13L25 4"/><path d="M5 13L15 22L25 13"/><path d="M5 22L15 31L25 22"/></svg></button>
   <canvas id="cur" aria-hidden="true"></canvas>
@@ -165,21 +174,17 @@ h2{font:500 37px/1.25 'Dancing Script',cursive;color:var(--ink)}
 .line h3{font-size:22px;font-weight:700;line-height:1.35}.line p{line-height:1.4}.line .note{color:var(--soft);font-size:17px}
 .host{display:grid;gap:14px;font-size:20px;font-weight:600;line-height:1.45;margin-top:12px}
 .host a{color:#8d4a30;white-space:nowrap;padding:8px;display:inline-block}
-.song{padding:44px 26px 50px}.song .box{border-radius:14px;overflow:hidden;min-height:152px;background:#ebeadb;box-shadow:0 8px 20px #59614a33;margin-top:16px}.song iframe{display:block;width:100%;border:0}.song a{color:#8d4a30;font-weight:600}
 .end{padding:40px 20px 120px;background:linear-gradient(var(--paper),#f1dcc6);overflow:hidden}.end img{mix-blend-mode:multiply;width:74%;display:block;margin:0 auto -4px}
 .end .big{font:400 42px/1.2 'Great Vibes',cursive}.gu .end .big{font:400 46px/1.2 Farsan,serif;-webkit-text-stroke:1px currentColor}
-.pill{position:fixed;z-index:6;bottom:max(14px,env(safe-area-inset-bottom));min-height:44px;padding:4px 18px;border-radius:99px;background:#fffdf4ee;border:1px solid #c9cdb6;box-shadow:0 4px 14px #2c3a2233;font-size:17px;font-weight:600;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:opacity .8s}
+.pill{position:fixed;z-index:6;top:14px;min-height:44px;padding:4px 14px;border-radius:99px;background:#fffdf4ee;border:1px solid #c9cdb6;box-shadow:0 4px 14px #2c3a2233;font-size:17px;font-weight:600;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:opacity .8s}
 .pill .ic{width:20px;height:20px;margin:0}
-#lang{left:max(14px,calc(50vw - 226px))}#share{right:max(14px,calc(50vw - 226px))}
+#lang{left:max(14px,calc(50vw - 226px))}#share{right:calc(max(14px,50vw - 226px) + 52px)}
 #snd{top:14px;bottom:auto;right:max(14px,calc(50vw - 226px));width:44px;padding:0;justify-content:center;border-radius:12px}
 #snd .off{display:none}#snd[aria-pressed=false] .off{display:block}#snd[aria-pressed=false] .onn{display:none}
 #snd.call{background:var(--deep);color:#f8f1dc;animation:beat 1.2s ease-in-out infinite}
 .shut .pill{opacity:0;visibility:hidden}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
 </style>
-<section class="song"><h2 class="rv"><span lang="gu">અમારું ગીત</span><span lang="en">Our song</span></h2>
-  <div class="box rv"><div id="sp"><iframe title="Kabira - Flute Instrumental, Pritam (Spotify)" src="https://open.spotify.com/embed/track/2pfL1tens36mMJh5zk63St?theme=0" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div></div>
-</section>
 <section class="s tone">
   <div class="rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7V12L15.5 14"/></svg></div><h2 class="rv"><span lang="gu">માંગલિક પ્રસંગો</span><span lang="en">Programme timeline</span></h2><div class="rv"><svg class="div" viewBox="0 0 160 14" aria-hidden="true"><path d="M2 7H66M94 7H158" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M80 13C74 8 71 6 71 3.6C71 .4 77 0 80 4C83 0 89 .4 89 3.6C89 6 86 8 80 13Z" fill="currentColor"/></svg></div>
   <p class="day rv"><span lang="gu">બુધવાર, ૨૪ ફેબ્રુઆરી ૨૦૨૭</span><span lang="en">Wednesday, 24 February 2027</span></p>
@@ -255,20 +260,16 @@ $('gate').onclick=()=>{if(started)return;started=true;scrollTo(0,0);play();
 addEventListener('scroll',()=>root.classList.toggle('moved',scrollY>60),{passive:true});
 $('cue').onclick=()=>scrollTo({top:$('hero').offsetHeight,behavior:calm?'auto':'smooth'});
 
-/* ---- music: Kabira, played by Spotify's own player ---- */
-let sp=null,want=false,on=false,asked=0;
+/* ---- music: Kabira, full song, from T-Series' own YouTube upload ---- */
+let yt=null,ok=false,want=false,on=false;
 const show=()=>{$('snd').setAttribute('aria-pressed',on);$('snd').classList.toggle('call',started&&want&&!on)};
-function play(){want=true;asked=Date.now();if(sp)sp.play();setTimeout(show,2500)}
-function hush(){want=false;if(sp)sp.pause();on=false;show()}
-$('snd').onclick=()=>{if(on)return hush();const again=want&&Date.now()-asked>2500;play();
-  /* some phones only allow a tap on the player itself: take the guest there */
-  if(again||!sp)setTimeout(()=>{if(!on)document.querySelector('.song').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})},1500)};
-document.addEventListener('visibilitychange',()=>{if(!sp||!want)return;document.hidden?sp.pause():sp.resume()});
-window.onSpotifyIframeApiReady=A=>A.createController($('sp'),{uri:'spotify:track:2pfL1tens36mMJh5zk63St',width:'100%',height:152,theme:'0'},c=>{
-  c.addListener('ready',()=>{sp=c;if(want)c.play()});let ended=0;
-  c.addListener('playback_update',e=>{const d=e.data;
-    if(d.duration&&d.position>=d.duration-350&&want&&Date.now()-ended>4000){ended=Date.now();setTimeout(()=>{if(want)c.restart?c.restart():c.play()},900)}
-    on=!d.isPaused;if(on)want=true;else if(!document.hidden&&d.position>0&&Date.now()-ended>4000&&Date.now()-asked>2500)want=false;show()})});
+function play(){want=true;root.classList.add('go');if(ok)yt.playVideo();setTimeout(show,3000)}
+$('snd').onclick=()=>{if(on){want=false;yt.pauseVideo();return}
+  play();setTimeout(()=>{if(!on)scrollTo({top:0,behavior:calm?'auto':'smooth'})},1200)}; /* if a phone blocks it, show the player so the guest can tap it */
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:236,height:200,videoId:'78r2zu15GT0',playerVars:{playsinline:1,rel:0,loop:1,playlist:'78r2zu15GT0',origin:location.origin},events:{
+  onReady:()=>{ok=true;yt.setVolume(70);yt.getIframe().title='Kabira - Flute Instrumental (T-Series)';if(want)yt.playVideo()},
+  onStateChange:e=>{on=e.data===1||e.data===3;if(e.data===1)want=true;if(e.data===2)want=false;if(e.data===0&&want)yt.playVideo();show()}}})};
+document.addEventListener('visibilitychange',()=>{if(!ok||!want)return;if(document.hidden){yt.pauseVideo();want=true;setTimeout(()=>want=true,600)}else yt.playVideo()});
 
 /* ---- things fade up as you scroll ---- */
 root.classList.add('js');
@@ -314,6 +315,6 @@ tick();setInterval(tick,1000);
 $('lang').onclick=()=>{const g=root.lang!=='gu';root.lang=g?'gu':'en';root.classList.toggle('gu',g);root.classList.toggle('en',!g);tick();mark()};
 }
 </script>
-<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+<script src="https://www.youtube.com/iframe_api" async></script>
 </body>
 </html>
