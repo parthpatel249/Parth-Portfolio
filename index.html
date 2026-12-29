@@ -38,6 +38,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .tv{position:relative;z-index:5;margin-top:14px;width:248px;height:212px;padding:6px;border-radius:14px;background:linear-gradient(135deg,#f6dc9a,#b98232 45%,#f3d48d 60%,#8f5a17);box-shadow:0 10px 24px #3a1c0a66;opacity:0;visibility:hidden;transition:opacity .5s}
 .go .tv{opacity:1;visibility:visible}
 .tv iframe,.tv>div{display:block;width:236px;height:200px;border:0;border-radius:9px;background:#1b120c}
+.tv.alt{height:164px;width:290px;max-width:92vw}.tv.alt iframe,.tv.alt>div{width:100%;height:152px}
 .names{width:70%;display:grid;justify-items:center;gap:3px;font-size:17px;line-height:1.35}
 .names .hrt{width:18px;color:var(--ink)}.names .lead{font-size:23px;font-weight:600}
 .names h1{font:400 58px/1 'Great Vibes',cursive;margin-top:6px;white-space:nowrap}
@@ -262,12 +263,23 @@ $('cue').onclick=()=>scrollTo({top:$('hero').offsetHeight,behavior:calm?'auto':'
 
 /* ---- music: Kabira, full song, from T-Series' own YouTube upload ---- */
 let yt=null,ok=false,want=false,on=false;
+let backup=false;
+/* if YouTube cannot play for a guest, Spotify's player for the same track takes over the frame */
+function useSpotify(){if(backup)return;backup=true;ok=false;try{yt.destroy()}catch(e){}
+  const tv=$('tv');tv.classList.add('alt');tv.innerHTML='<div id="sp"></div>';
+  window.onSpotifyIframeApiReady=A=>A.createController($('sp'),{uri:'spotify:track:2pfL1tens36mMJh5zk63St',width:'100%',height:152,theme:'0'},c=>{let end=0;
+    yt={playVideo:()=>c.play(),pauseVideo:()=>c.pause()};
+    c.addListener('ready',()=>{ok=true;if(want)c.play()});
+    c.addListener('playback_update',e=>{const d=e.data;on=!d.isPaused;
+      if(d.duration&&d.position>=d.duration-350&&want&&Date.now()-end>4000){end=Date.now();setTimeout(()=>{if(want)c.restart()},900)}show()})});
+  const s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.async=true;document.body.append(s)}
 const show=()=>{$('snd').setAttribute('aria-pressed',on);$('snd').classList.toggle('call',started&&want&&!on)};
 function play(){want=true;root.classList.add('go');if(ok)yt.playVideo();setTimeout(show,3000)}
-$('snd').onclick=()=>{if(on){want=false;yt.pauseVideo();return}
+$('snd').onclick=()=>{if(on){want=false;yt.pauseVideo();on=false;show();return}
   play();setTimeout(()=>{if(!on)scrollTo({top:0,behavior:calm?'auto':'smooth'})},1200)}; /* if a phone blocks it, show the player so the guest can tap it */
 window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:236,height:200,videoId:'78r2zu15GT0',playerVars:{playsinline:1,rel:0,loop:1,playlist:'78r2zu15GT0',origin:location.origin},events:{
   onReady:()=>{ok=true;yt.setVolume(70);yt.getIframe().title='Kabira - Flute Instrumental (T-Series)';if(want)yt.playVideo()},
+  onError:useSpotify,
   onStateChange:e=>{on=e.data===1||e.data===3;if(e.data===1)want=true;if(e.data===2)want=false;if(e.data===0&&want)yt.playVideo();show()}}})};
 document.addEventListener('visibilitychange',()=>{if(!ok||!want)return;if(document.hidden){yt.pauseVideo();want=true;setTimeout(()=>want=true,600)}else yt.playVideo()});
 
